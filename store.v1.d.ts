@@ -110,11 +110,19 @@ export function callService(
 ): boolean;
 
 /**
- * Panel-field write (e.g. `wifi_enabled`), dispatched to a bridge control.
+ * Panel-field write (e.g. `wifi_enabled`), dispatched to a bridge control. A
+ * `transition` (seconds) rides along for a control that fades — the backlight
+ * ramps to the value; the rest land at once.
  *
  * @group Commands
  */
-export function setPanel(name: string, value: unknown): boolean;
+export function setPanel(name: string, value: unknown, options?: PanelSetOptions): boolean;
+
+/** @group Commands */
+export interface PanelSetOptions {
+  /** Seconds the control ramps to the value. */
+  transition?: number;
+}
 
 /**
  * Panel command (e.g. `reboot_helm`). Structured args ride under `value`.
@@ -312,6 +320,7 @@ export interface PanelSetCommand {
   type: 'panel_set';
   name: string;
   value: unknown;
+  transition?: number;
 }
 /** @group Wire shapes */
 export interface PanelCmdCommand {

@@ -213,6 +213,18 @@ A diagnostic line into the panel's journald via the bridge.
 
 ## Commands
 
+### PanelSetOptions
+
+#### Properties
+
+##### transition?
+
+> `optional` **transition?**: `number`
+
+Seconds the control ramps to the value.
+
+***
+
 ### callService()
 
 > **callService**(`entityId`, `action`, `data?`): `boolean`
@@ -265,9 +277,11 @@ Panel command (e.g. `reboot_helm`). Structured args ride under `value`.
 
 ### setPanel()
 
-> **setPanel**(`name`, `value`): `boolean`
+> **setPanel**(`name`, `value`, `options?`): `boolean`
 
-Panel-field write (e.g. `wifi_enabled`), dispatched to a bridge control.
+Panel-field write (e.g. `wifi_enabled`), dispatched to a bridge control. A
+`transition` (seconds) rides along for a control that fades — the backlight
+ramps to the value; the rest land at once.
 
 #### Parameters
 
@@ -278,6 +292,10 @@ Panel-field write (e.g. `wifi_enabled`), dispatched to a bridge control.
 ##### value
 
 `unknown`
+
+##### options?
+
+[`PanelSetOptions`](#panelsetoptions)
 
 #### Returns
 
@@ -523,6 +541,10 @@ An Uplink heartbeat arrived within the last 30 s. Subscribe, don't poll.
 ##### name
 
 > **name**: `string`
+
+##### transition?
+
+> `optional` **transition?**: `number`
 
 ##### type
 
